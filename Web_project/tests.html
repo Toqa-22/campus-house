@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRMS Test Cases</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="app.js"></script>
+    <script src="srms/srms-domain.js"></script>
+    <script src="srms/srms-repository.js"></script>
+    <script src="srms/srms-services.js"></script>
+    <script src="srms/srms-controllers.js"></script>
+    <script src="srms/srms-tests.js"></script>
+</head>
+<body class="p-4" style="background-color: rgb(225, 225, 222); font-family: Georgia, 'Times New Roman', serif;">
+    <h2>SRMS – Part 4 Test Cases</h2>
+    <p id="summary" class="fw-bold"></p>
+    <div id="table"></div>
+    <script>
+        // The website database (app.js DB) with a "test_" prefix, so the tests never touch the real tables
+        const testDB = {
+            getAll: t => DB.getAll("test_" + t),
+            _saveAll: (t, rows) => DB._saveAll("test_" + t, rows),
+            insert: (t, rec) => DB.insert("test_" + t, rec)
+        };
+        const results = SRMS.runTests({ db: testDB });
+        const pass = results.filter(r => r.result === "Pass").length;
+        document.getElementById("summary").textContent = pass + " / " + results.length + " test cases passed";
+        renderTable(document.getElementById("table"), [
+            { key: "id", label: "ID" }, { key: "level", label: "Level" }, { key: "module", label: "Module" },
+            { key: "description", label: "Test case" }, { key: "data", label: "Test data" },
+            { key: "expected", label: "Expected" }, { key: "actual", label: "Actual" }, { key: "result", label: "Result" }
+        ], results);
+    </script>
+</body>
+</html>
